@@ -41,7 +41,17 @@ export async function buildImage(config: BuildConfig): Promise<void> {
       )
       dockerPush(`chiskat/${config.image}`, dateTag)
     }
-    dockerReadme(`chiskat/${config.image}`, config.description, readmePath)
+    const nodeBaseVersion = await latestNodeVersion(config.major)
+    const npmVersion = await latestNpmVersion(nodeBaseVersion)
+    const pnpmVersion = await latestPnpmVersion(nodeBaseVersion)
+    dockerReadme(
+      `chiskat/${config.image}`,
+      config.description
+        .replace('$NODE_VERSION', nodeBaseVersion)
+        .replace('$PNPM_VERSION', pnpmVersion)
+        .replace('$NPM_VERSION', npmVersion),
+      readmePath
+    )
     return
   }
 
