@@ -4,6 +4,6 @@ await buildImage({
   major: 24,
   image: 'baseline-node24',
   variant: 'slim',
-  description: 'Node.js v$NODE_VERSION (slim) and pnpm@$PNPM_VERSION are preinstalled.',
+  description: 'node@$NODE_VERSION(slim) pnpm@$PNPM_VERSION npm@$NPM_VERSION',
   readme: '24/baseline-node24/README.md',
 })

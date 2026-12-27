@@ -4,6 +4,6 @@ await buildImage({
   major: 20,
   image: 'baseline-node20-puppeteer',
   variant: 'puppeteer',
-  description: 'Node.js (slim), pnpm and Chromium are preinstalled, prepared for puppeteer.',
+  description: 'node@$NODE_VERSION(slim) +pnpm +chromium',
   readme: '20/baseline-node20-puppeteer/README.md',
 })

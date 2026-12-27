@@ -1,14 +1,14 @@
 {
   "private": true,
-  "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@11.5.2",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "format": "prettier --list-different .",
+    "format:fix": "prettier --write .",
     "start": "node dist/scripts/build.js"
   },
   "devDependencies": {

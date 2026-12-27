@@ -74,7 +74,10 @@ export async function buildImage(config: BuildConfig): Promise<void> {
 
   dockerReadme(
     image,
-    config.description.replace('$NODE_VERSION', nodeVersion).replace('$PNPM_VERSION', pnpmVersion),
+    config.description
+      .replace('$NODE_VERSION', nodeVersion)
+      .replace('$PNPM_VERSION', pnpmVersion)
+      .replace('$NPM_VERSION', npmVersion),
     readmePath
   )
 }
